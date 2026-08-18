@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DeepSeek Chat
 
-## Getting Started
+一个基于 Next.js、Clerk、PostgreSQL 和 DeepSeek API 的聊天应用。
 
-First, run the development server:
+## 在线体验
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- 线上地址：[https://frabjous-druid-9e666c.netlify.app](https://frabjous-druid-9e666c.netlify.app)
+- 登录页：[https://frabjous-druid-9e666c.netlify.app/sign-in](https://frabjous-druid-9e666c.netlify.app/sign-in)
+
+## 测试账号
+
+项目使用 Clerk Development instance 时，可以使用 Clerk 的测试邮箱：
+
+```text
+邮箱：2360141254+clerk_test@qq.com
+密码：DeepseekLocal#2026_8A
+验证码：424242
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+该邮箱是 Clerk 的测试邮箱，验证码固定为 `424242`，不会实际发送邮件。以上密码仅适用于已创建该测试用户的 Clerk 实例。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+> 如果 `424242` 无法使用，请确认 Netlify 使用的是 Clerk Development instance，并且 Clerk 已启用 Email verification code。Production instance 不支持这个测试验证码。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 本地运行
 
-## Learn More
+安装依赖并启动开发服务器：
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+打开 [http://localhost:3000](http://localhost:3000)。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 环境变量
 
-## Deploy on Vercel
+在项目根目录创建 `.env` 文件，并配置：
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_xxx
+CLERK_SECRET_KEY=sk_test_xxx
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL=/
+NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL=/
+
+DEEPSEEK_API_KEY=
+BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+
+DATABASE_URL=postgresql://user:password@host:5432/postgres
+```
+
+不要将 `.env` 或任何真实密钥提交到 Git 仓库。Netlify 部署时，请在项目的 **Project configuration → Environment variables** 中配置这些变量；其中 `CLERK_SECRET_KEY`、`DEEPSEEK_API_KEY` 和 `DATABASE_URL` 应作为 secret 保存。
+
+## 部署
+
+项目已连接到 Netlify。将代码推送到 `main` 分支后，Netlify 会自动构建：
+
+```bash
+git add .
+git commit -m "更新项目"
+git push origin main
+```
+
+生产构建命令为：
+
+```bash
+npm run build
+```
